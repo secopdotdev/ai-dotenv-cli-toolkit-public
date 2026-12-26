@@ -1,0 +1,37 @@
+[project]
+name = "env-toolkit"
+version = "0.2.0"
+description = "Safely migrate, diff, reorg, inspect, replace in, and push .env files."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "env-toolkit authors" }]
+dependencies = []  # stdlib only, by design (runs on bare deploy hosts)
+
+[project.scripts]
+env-toolkit = "env_toolkit.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/env_toolkit"]
+
+[dependency-groups]
+dev = ["pytest>=8", "pyright>=1.1", "ruff>=0.15"]
+
+[tool.pyright]
+include = ["src", "tests"]
+pythonVersion = "3.11"
+typeCheckingMode = "standard"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "S", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]

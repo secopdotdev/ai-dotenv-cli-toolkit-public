@@ -1,0 +1,23 @@
+# Never commit live secrets or migration backups
+.env
+migrate.env
+*.env.bak
+.env.*.bak
+*.pre-replace.bak
+.envtk-*.tmp
+
+# Local test-runner output
+.scratch/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.pyright/
+uv.lock
